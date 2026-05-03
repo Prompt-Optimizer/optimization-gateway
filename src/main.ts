@@ -4,8 +4,8 @@ import { Transport } from '@nestjs/microservices';
 import { FastifyAdapter } from '@nestjs/platform-fastify';
 import { IoAdapter } from '@nestjs/platform-socket.io';
 
-import { AppModule } from './app.module.js';
-import { ConfigService } from './config/config.service.js';
+import { AppModule } from './app.module';
+import { ConfigService } from './config';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, new FastifyAdapter());

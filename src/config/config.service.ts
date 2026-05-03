@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 
-import { ENV, type Env } from './env.schema.js';
+import { ENV, type Env } from './env.schema';
 
 @Injectable()
 export class ConfigService {

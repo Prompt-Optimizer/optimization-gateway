@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 
-import { ConfigModule } from './config/config.module.js';
-import { ConfigService } from './config/config.service.js';
-import { OptimizationModule } from './optimization/optimization.module.js';
+import { OptimizationModule } from '@app/optimization/optimization.module';
+
+import { ConfigModule, ConfigService } from './config';
 
 @Module({
   imports: [
