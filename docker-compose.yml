@@ -1,0 +1,21 @@
+services:
+  optimization-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: optimization-gateway
+    ports:
+      - "3002:3000"
+    command: npm run start:debug
+    volumes:
+      - ./:/usr/src/app
+    networks:
+      - optimization_network
+
+volumes:
+  rabbitmq_data:
+
+networks:
+  optimization_network:
+    name: optimization_network
+    external: true
