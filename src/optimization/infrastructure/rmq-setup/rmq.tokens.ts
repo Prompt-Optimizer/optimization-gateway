@@ -1,1 +1,0 @@
-export const GATEWAY_RMQ_PUBLISHER = Symbol('GATEWAY_RMQ_PUBLISHER');

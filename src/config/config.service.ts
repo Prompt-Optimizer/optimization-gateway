@@ -61,6 +61,10 @@ export class ConfigService {
     };
   }
 
+  get defaultPromptsPerProvider() {
+    return this.env.DEFAULT_PROMPTS_PER_PROVIDER;
+  }
+
   get cors() {
     return {
       origin: this.env.CORS_ORIGIN,
