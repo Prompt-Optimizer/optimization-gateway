@@ -9,8 +9,10 @@ import { ROUTING_KEYS } from './constants';
 import {
   GetResultHandler,
   GetStatusHandler,
+  OptimizationCompletedHandler,
+  PromptEvaluatedHandler,
+  PromptGeneratedHandler,
   StartOptimizationHandler,
-  UpdateStatusHandler,
 } from './handlers';
 import {
   OPTIMIZATION_GATEWAY_PUBLISHER,
@@ -23,7 +25,7 @@ import {
   PromptResultSchema,
 } from './infrastructure';
 import { OptimizationService } from './services';
-import { OptimizationConsumer, OptimizationController, OptimizationWsGateway } from './ui';
+import { OptimizationController, OptimizationRmqController, OptimizationWsGateway } from './ui';
 
 @Module({
   imports: [
@@ -67,7 +69,7 @@ import { OptimizationConsumer, OptimizationController, OptimizationWsGateway } f
       }),
     }),
   ],
-  controllers: [OptimizationController, OptimizationConsumer],
+  controllers: [OptimizationController, OptimizationRmqController],
   providers: [
     OptimizationRepository,
     PromptResultRepository,
@@ -76,7 +78,9 @@ import { OptimizationConsumer, OptimizationController, OptimizationWsGateway } f
     StartOptimizationHandler,
     GetStatusHandler,
     GetResultHandler,
-    UpdateStatusHandler,
+    PromptGeneratedHandler,
+    PromptEvaluatedHandler,
+    OptimizationCompletedHandler,
     OptimizationWsGateway,
   ],
 })
