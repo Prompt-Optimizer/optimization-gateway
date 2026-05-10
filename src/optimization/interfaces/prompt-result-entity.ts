@@ -1,16 +1,13 @@
-import type { AiProvider } from '@prompt-optimizer/common-lib/enums';
-
 export interface TokenUsageData {
   input: number;
   output: number;
   cachedInput: number;
 }
 
-export interface PhaseMetricsData {
+export interface CostMetricsData {
   tokenUsage: TokenUsageData;
   cost: number;
-  executionTime: number;
-  quality: number;
+  executionTimeMs: number;
 }
 
 export interface PromptResultEntity {
@@ -18,10 +15,11 @@ export interface PromptResultEntity {
   runId: string;
   userId: string;
   generatedPrompt: string;
-  provider: AiProvider;
-  model: string;
-  generation: PhaseMetricsData;
+  evaluationModel?: string;
   actualOutput?: string;
+  quality?: number;
   score?: number;
-  evaluation?: PhaseMetricsData;
+  generationMetrics: CostMetricsData;
+  runMetrics?: CostMetricsData;
+  scoringMetrics?: CostMetricsData;
 }
