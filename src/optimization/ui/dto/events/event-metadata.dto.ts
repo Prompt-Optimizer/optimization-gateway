@@ -8,6 +8,9 @@ class TokenUsageDto {
 
   @IsNumber()
   output: number;
+
+  @IsNumber()
+  cachedInput: number;
 }
 
 export class EventMetadataDto implements EventMetadata {

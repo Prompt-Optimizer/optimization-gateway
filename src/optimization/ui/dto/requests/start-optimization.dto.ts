@@ -1,36 +1,55 @@
-import { AiProvider } from '@prompt-optimizer/common-lib/enums';
+import { SUPPORTED_MODEL_IDS } from '@prompt-optimizer/common-lib/models';
 import { Type } from 'class-transformer';
 import {
   ArrayMinSize,
   IsArray,
-  IsEnum,
+  IsIn,
+  IsInt,
   IsNotEmpty,
-  IsNumber,
   IsOptional,
   IsString,
   Max,
   Min,
   MinLength,
+  ValidateIf,
   ValidateNested,
 } from 'class-validator';
 
 import { OptimizationCriterionDto } from '@app/optimization/ui/dto';
 
-import { WeightsSumToOne } from '../../validators';
+import { ExclusiveFields, WeightsSumToOne } from '../../validators';
 
 import { EvaluationConfigDto } from './evaluation-config.dto';
 
 export class StartOptimizationDto {
+  @IsOptional()
   @IsString()
   @IsNotEmpty()
   @MinLength(20)
-  inputPrompt: string;
+  inputPrompt?: string;
 
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(20)
+  totalPrompts?: number;
+
+  @ValidateIf((o: StartOptimizationDto) => o.evaluationModels === null)
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(10)
+  testsPerPrompt?: number;
+
+  @ValidateIf((o: StartOptimizationDto) => o.testsPerPrompt === null)
   @IsOptional()
   @IsArray()
   @ArrayMinSize(1)
-  @IsEnum(AiProvider, { each: true })
-  providers?: AiProvider[];
+  @IsIn(SUPPORTED_MODEL_IDS, { each: true })
+  evaluationModels?: string[];
+
+  @ExclusiveFields('testsPerPrompt', 'evaluationModels')
+  protected readonly _evaluationCheck?: never;
 
   @IsArray()
   @ArrayMinSize(1)
@@ -42,10 +61,4 @@ export class StartOptimizationDto {
   @ValidateNested()
   @Type(() => EvaluationConfigDto)
   evaluation: EvaluationConfigDto;
-
-  @IsOptional()
-  @IsNumber()
-  @Min(1)
-  @Max(10)
-  promptsPerProvider?: number;
 }

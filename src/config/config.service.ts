@@ -61,8 +61,11 @@ export class ConfigService {
     };
   }
 
-  get defaultPromptsPerProvider() {
-    return this.env.DEFAULT_PROMPTS_PER_PROVIDER;
+  get promptsConfig() {
+    return {
+      totalPrompts: this.env.DEFAULT_TOTAL_PROMPTS,
+      testsPerPrompt: this.env.DEFAULT_TESTS_PER_PROMPT,
+    };
   }
 
   get cors() {

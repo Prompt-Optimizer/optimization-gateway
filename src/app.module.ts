@@ -4,6 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { OptimizationModule } from '@app/optimization/optimization.module';
 
 import { ConfigModule, ConfigService } from './config';
+import { ModelsModule } from './models/models.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { ConfigModule, ConfigService } from './config';
       inject: [ConfigService],
     }),
     OptimizationModule,
+    ModelsModule,
   ],
 })
 export class AppModule {}

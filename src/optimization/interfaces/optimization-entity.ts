@@ -7,9 +7,9 @@ export interface OptimizationEntity {
   runId: string;
   userId: string;
   status: OptimizationStatus;
-  inputPrompt: string;
-  promptsPerProvider: number;
-  totalPrompts: number;
+  inputPrompt?: string;
+  totalGeneratedPrompts: number;
+  totalEvaluations: number;
   optimizationCriteria: OptimizationCriterion[];
   evaluation: EvaluationConfig;
   bestPromptId?: string;

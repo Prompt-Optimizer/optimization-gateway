@@ -10,7 +10,10 @@ export const envSchema = z.object({
   NODE_ENV: z.string().default('development'),
   MONGO_URI: z.string(),
   CORS_ORIGIN: z.string().default('*'),
-  DEFAULT_PROMPTS_PER_PROVIDER: z.coerce.number().int().min(1),
+
+  // prompts config
+  DEFAULT_TOTAL_PROMPTS: z.coerce.number().int().min(1),
+  DEFAULT_TESTS_PER_PROMPT: z.coerce.number().int().min(1),
 
   // optimization gateway
   RMQ_OPTIMIZATION_URL: z.url(),
