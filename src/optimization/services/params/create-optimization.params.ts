@@ -5,9 +5,9 @@ export interface CreateOptimizationParams {
   runId: string;
   userId: string;
   status: OptimizationStatus;
-  inputPrompt: string;
-  promptsPerProvider: number;
-  totalPrompts: number;
+  inputPrompt?: string;
+  totalGeneratedPrompts: number;
+  totalEvaluations: number;
   optimizationCriteria: OptimizationCriterion[];
   evaluation: EvaluationConfig;
 }

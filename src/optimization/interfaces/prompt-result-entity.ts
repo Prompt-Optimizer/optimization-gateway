@@ -3,6 +3,7 @@ import type { AiProvider } from '@prompt-optimizer/common-lib/enums';
 export interface TokenUsageData {
   input: number;
   output: number;
+  cachedInput: number;
 }
 
 export interface PhaseMetricsData {

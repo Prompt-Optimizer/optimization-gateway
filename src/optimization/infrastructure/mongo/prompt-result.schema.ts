@@ -9,6 +9,9 @@ export class TokenUsage {
 
   @Prop({ required: true })
   output: number;
+
+  @Prop({ required: true, default: 0, name: 'cached_input' })
+  cachedInput: number;
 }
 
 @Schema({ _id: false })

@@ -52,14 +52,14 @@ export class Optimization {
   @Prop({ required: true, enum: OptimizationStatus, default: OptimizationStatus.PENDING })
   status: OptimizationStatus;
 
-  @Prop({ required: true })
-  inputPrompt: string;
+  @Prop()
+  inputPrompt?: string;
 
   @Prop({ required: true })
-  promptsPerProvider: number;
+  totalGeneratedPrompts: number;
 
   @Prop({ required: true })
-  totalPrompts: number;
+  totalEvaluations: number;
 
   @Prop({ type: [OptimizationCriterionSchema], required: true })
   optimizationCriteria: OptimizationCriterionSchema[];

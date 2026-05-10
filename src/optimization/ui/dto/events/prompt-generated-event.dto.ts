@@ -1,7 +1,6 @@
-import { AiProvider } from '@prompt-optimizer/common-lib/enums';
 import type { PromptGeneratedEvent } from '@prompt-optimizer/common-lib/events';
 import { Type } from 'class-transformer';
-import { IsEnum, IsString, IsUUID, ValidateNested } from 'class-validator';
+import { IsOptional, IsString, IsUUID, ValidateNested } from 'class-validator';
 
 import { EvaluationConfigDto } from '@app/optimization/ui/dto';
 
@@ -15,9 +14,6 @@ export class PromptGeneratedEventDto extends BaseEventDto implements PromptGener
   @IsString()
   generatedPrompt: string;
 
-  @IsEnum(AiProvider)
-  provider: AiProvider;
-
   @IsString()
   model: string;
 
@@ -28,4 +24,8 @@ export class PromptGeneratedEventDto extends BaseEventDto implements PromptGener
   @ValidateNested()
   @Type(() => EventMetadataDto)
   metadata: EventMetadataDto;
+
+  @IsOptional()
+  @IsString()
+  evaluationModel?: string;
 }

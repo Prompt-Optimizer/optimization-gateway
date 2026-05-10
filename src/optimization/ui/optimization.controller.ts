@@ -36,7 +36,8 @@ export class OptimizationController {
     return {
       runId: optimization.runId,
       status: optimization.status,
-      totalPrompts: optimization.totalPrompts,
+      totalGeneratedPrompts: optimization.totalGeneratedPrompts,
+      totalEvaluations: optimization.totalEvaluations,
       processedCount,
     };
   }
