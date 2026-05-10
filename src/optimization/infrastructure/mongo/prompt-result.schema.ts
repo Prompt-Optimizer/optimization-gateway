@@ -1,5 +1,4 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { AiProvider } from '@prompt-optimizer/common-lib/enums';
 import { HydratedDocument } from 'mongoose';
 
 @Schema({ _id: false })
@@ -15,18 +14,15 @@ export class TokenUsage {
 }
 
 @Schema({ _id: false })
-export class PhaseMetrics {
+export class CostMetrics {
   @Prop({ type: TokenUsage, required: true, name: 'token_usage' })
   tokenUsage: TokenUsage;
 
   @Prop({ required: true })
   cost: number;
 
-  @Prop({ required: true, name: 'execution_time' })
-  executionTime: number;
-
-  @Prop({ required: true })
-  quality: number;
+  @Prop({ required: true, name: 'execution_time_ms' })
+  executionTimeMs: number;
 }
 
 @Schema({
@@ -49,23 +45,26 @@ export class PromptResult {
   @Prop({ required: true, name: 'generated_prompt' })
   generatedPrompt: string;
 
-  @Prop({ required: true, enum: AiProvider })
-  provider: AiProvider;
-
-  @Prop({ required: true })
-  model: string;
-
-  @Prop({ type: PhaseMetrics, required: true })
-  generation: PhaseMetrics;
+  @Prop({ name: 'evaluation_model' })
+  evaluationModel?: string;
 
   @Prop({ name: 'actual_output' })
   actualOutput?: string;
 
   @Prop()
+  quality?: number;
+
+  @Prop()
   score?: number;
 
-  @Prop({ type: PhaseMetrics })
-  evaluation?: PhaseMetrics;
+  @Prop({ type: CostMetrics, required: true, name: 'generation_metrics' })
+  generationMetrics: CostMetrics;
+
+  @Prop({ type: CostMetrics, name: 'run_metrics' })
+  runMetrics?: CostMetrics;
+
+  @Prop({ type: CostMetrics, name: 'scoring_metrics' })
+  scoringMetrics?: CostMetrics;
 }
 
 export type PromptResultDocument = HydratedDocument<PromptResult>;

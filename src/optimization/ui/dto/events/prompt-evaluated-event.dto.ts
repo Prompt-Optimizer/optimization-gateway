@@ -10,7 +10,7 @@ export class PromptEvaluatedEventDto extends BaseEventDto implements PromptEvalu
   promptId: string;
 
   @IsNumber()
-  score: number;
+  quality: number;
 
   @ValidateNested()
   @Type(() => EventMetadataDto)
