@@ -14,7 +14,8 @@ import {
 
 import { GetResultHandler, GetStatusHandler, StartOptimizationHandler } from '../handlers';
 
-import type { OptimizationResultResponse, OptimizationStatusResponse, StartOptimizationDto } from './dto';
+import { StartOptimizationDto } from './dto';
+import type { OptimizationResultResponse, OptimizationStatusResponse } from './dto';
 
 @Controller('optimization')
 export class OptimizationController {

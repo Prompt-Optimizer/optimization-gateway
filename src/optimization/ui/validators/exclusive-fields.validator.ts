@@ -10,7 +10,7 @@ class ExclusiveFieldsConstraint implements ValidatorConstraintInterface {
   validate(_: unknown, args: ValidationArguments) {
     const [fields] = args.constraints as [string[]];
     const obj = args.object as Record<string, unknown>;
-    const present = fields.filter((f) => obj[f] !== null);
+    const present = fields.filter((f) => obj[f] !== undefined && obj[f] !== null);
 
     return present.length <= 1;
   }

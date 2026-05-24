@@ -95,4 +95,4 @@ export class Optimization {
 export type OptimizationDocument = HydratedDocument<Optimization>;
 export const OptimizationSchema = SchemaFactory.createForClass(Optimization);
 
-OptimizationSchema.index({ user_id: 1, run_id: 1 }, { unique: true });
+OptimizationSchema.index({ userId: 1, runId: 1 }, { unique: true });
