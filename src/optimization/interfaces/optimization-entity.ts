@@ -1,7 +1,7 @@
 import type { OptimizationStatus } from '@prompt-optimizer/common-lib/enums';
 import type { EvaluationConfig, OptimizationCriterion } from '@prompt-optimizer/common-lib/events';
 
-import type { OptimizationMetrics } from './optimization-metrics';
+import type { OptimizationMetrics, RankingEntry } from './optimization-metrics';
 
 export interface OptimizationEntity {
   runId: string;
@@ -14,5 +14,6 @@ export interface OptimizationEntity {
   evaluation: EvaluationConfig;
   bestPromptId?: string;
   metrics?: OptimizationMetrics;
+  rankings?: RankingEntry[];
   error?: string;
 }

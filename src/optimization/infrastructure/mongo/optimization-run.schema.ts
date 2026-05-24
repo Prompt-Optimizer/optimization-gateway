@@ -33,6 +33,18 @@ export class RunMetrics {
 
   @Prop({ required: true })
   totalDurationMs: number;
+
+  @Prop()
+  totalTokens?: number;
+}
+
+@Schema({ _id: false })
+export class RankingEntry {
+  @Prop({ required: true })
+  promptId: string;
+
+  @Prop({ required: true })
+  score: number;
 }
 
 @Schema({
@@ -72,6 +84,9 @@ export class Optimization {
 
   @Prop({ type: RunMetrics })
   metrics?: RunMetrics;
+
+  @Prop({ type: [RankingEntry] })
+  rankings?: RankingEntry[];
 
   @Prop()
   error?: string;
