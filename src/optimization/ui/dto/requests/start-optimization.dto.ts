@@ -3,6 +3,7 @@ import { Type } from 'class-transformer';
 import {
   ArrayMinSize,
   IsArray,
+  IsDefined,
   IsIn,
   IsInt,
   IsNotEmpty,
@@ -58,6 +59,7 @@ export class StartOptimizationDto {
   @WeightsSumToOne()
   optimizationCriteria: OptimizationCriterionDto[];
 
+  @IsDefined()
   @ValidateNested()
   @Type(() => EvaluationConfigDto)
   evaluation: EvaluationConfigDto;
