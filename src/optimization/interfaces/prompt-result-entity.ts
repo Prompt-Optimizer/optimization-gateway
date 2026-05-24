@@ -10,6 +10,15 @@ export interface CostMetricsData {
   executionTimeMs: number;
 }
 
+export interface McdmScoresData {
+  final: number;
+  topsis: number;
+  edas: number;
+  waspas: number;
+  combined: number;
+  penalty: number;
+}
+
 export interface PromptResultEntity {
   promptId: string;
   runId: string;
@@ -19,6 +28,7 @@ export interface PromptResultEntity {
   actualOutput?: string;
   quality?: number;
   score?: number;
+  mcdmScores?: McdmScoresData;
   generationMetrics: CostMetricsData;
   runMetrics?: CostMetricsData;
   scoringMetrics?: CostMetricsData;

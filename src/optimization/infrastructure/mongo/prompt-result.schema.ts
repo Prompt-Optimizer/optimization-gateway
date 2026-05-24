@@ -25,6 +25,27 @@ export class CostMetrics {
   executionTimeMs: number;
 }
 
+@Schema({ _id: false })
+export class McdmScores {
+  @Prop({ required: true })
+  final: number;
+
+  @Prop({ required: true })
+  topsis: number;
+
+  @Prop({ required: true })
+  edas: number;
+
+  @Prop({ required: true })
+  waspas: number;
+
+  @Prop({ required: true })
+  combined: number;
+
+  @Prop({ required: true })
+  penalty: number;
+}
+
 @Schema({
   collection: 'prompt_results',
   timestamps: {
@@ -57,6 +78,9 @@ export class PromptResult {
   @Prop()
   score?: number;
 
+  @Prop({ type: McdmScores, name: 'mcdm_scores' })
+  mcdmScores?: McdmScores;
+
   @Prop({ type: CostMetrics, required: true, name: 'generation_metrics' })
   generationMetrics: CostMetrics;
 
@@ -70,4 +94,4 @@ export class PromptResult {
 export type PromptResultDocument = HydratedDocument<PromptResult>;
 export const PromptResultSchema = SchemaFactory.createForClass(PromptResult);
 
-PromptResultSchema.index({ runId: 1, score: -1 });
+PromptResultSchema.index({ run_id: 1, score: -1 });
