@@ -3,9 +3,19 @@ import { EventPattern, Payload } from '@nestjs/microservices';
 import { RmqAckInterceptor } from '@prompt-optimizer/common-lib/rmq';
 
 import { ROUTING_KEYS } from '../constants';
-import { OptimizationCompletedHandler, PromptEvaluatedHandler, PromptGeneratedHandler } from '../handlers';
+import {
+  AggregationStartedHandler,
+  OptimizationCompletedHandler,
+  PromptEvaluatedHandler,
+  PromptGeneratedHandler,
+} from '../handlers';
 
-import { OptimizationCompletedEventDto, PromptEvaluatedEventDto, PromptGeneratedEventDto } from './dto';
+import {
+  AggregationStartedEventDto,
+  OptimizationCompletedEventDto,
+  PromptEvaluatedEventDto,
+  PromptGeneratedEventDto,
+} from './dto';
 
 @UseInterceptors(RmqAckInterceptor)
 @Controller()
@@ -13,6 +23,7 @@ export class OptimizationRmqController {
   constructor(
     private readonly promptGeneratedHandler: PromptGeneratedHandler,
     private readonly promptEvaluatedHandler: PromptEvaluatedHandler,
+    private readonly aggregationStartedHandler: AggregationStartedHandler,
     private readonly optimizationCompletedHandler: OptimizationCompletedHandler,
   ) {}
 
@@ -24,6 +35,11 @@ export class OptimizationRmqController {
   @EventPattern(ROUTING_KEYS.PROMPT_EVALUATED)
   handlePromptEvaluated(@Payload() event: PromptEvaluatedEventDto): void {
     this.promptEvaluatedHandler.execute(event);
+  }
+
+  @EventPattern(ROUTING_KEYS.AGGREGATION_STARTED)
+  handleAggregationStarted(@Payload() event: AggregationStartedEventDto): void {
+    this.aggregationStartedHandler.execute(event);
   }
 
   @EventPattern(ROUTING_KEYS.OPTIMIZATION_COMPLETED)

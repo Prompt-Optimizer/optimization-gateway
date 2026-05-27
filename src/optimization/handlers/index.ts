@@ -1,3 +1,4 @@
+export { AggregationStartedHandler } from './aggregation-started.handler';
 export { GetResultHandler } from './get-result.handler';
 export { GetStatusHandler } from './get-status.handler';
 export { OptimizationCompletedHandler } from './optimization-completed.handler';

@@ -1,17 +1,25 @@
 import { Injectable } from '@nestjs/common';
 import type { OptimizationCompletedEvent } from '@prompt-optimizer/common-lib/events';
 
-import { OptimizationWsGateway } from '../ui/optimization.ws-gateway';
+import { EventBus, SSE_EVENT_TYPE } from '../services/sse';
 
 @Injectable()
 export class OptimizationCompletedHandler {
-  constructor(private readonly wsGateway: OptimizationWsGateway) {}
+  constructor(private readonly eventBus: EventBus) {}
 
   execute(event: OptimizationCompletedEvent): void {
     if (event.status === 'completed') {
-      this.wsGateway.emitCompleted(event.runId);
+      this.eventBus.emit(event.runId, {
+        type: SSE_EVENT_TYPE.COMPLETED,
+        data: { runId: event.runId },
+      });
     } else {
-      this.wsGateway.emitFailed(event.runId, event.error ?? 'Unknown error');
+      this.eventBus.emit(event.runId, {
+        type: SSE_EVENT_TYPE.FAILED,
+        data: { runId: event.runId, error: event.error ?? 'Unknown error' },
+      });
     }
+
+    this.eventBus.complete(event.runId);
   }
 }
