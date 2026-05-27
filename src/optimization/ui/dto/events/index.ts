@@ -1,3 +1,4 @@
+export { AggregationStartedEventDto } from './aggregation-started-event.dto';
 export { BaseEventDto } from './base-event.dto';
 export { EventMetadataDto } from './event-metadata.dto';
 export { OptimizationCompletedEventDto } from './optimization-completed-event.dto';

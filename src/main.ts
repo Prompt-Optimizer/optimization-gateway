@@ -2,13 +2,12 @@ import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { Transport } from '@nestjs/microservices';
 import { FastifyAdapter } from '@nestjs/platform-fastify';
-import { IoAdapter } from '@nestjs/platform-socket.io';
 
 import { AppModule } from './app.module';
 import { ConfigService } from './config';
 
 // eslint-disable-next-line max-lines-per-function
-async function bootstrap(): Promise<void> {
+const bootstrap = async (): Promise<void> => {
   const app = await NestFactory.create(AppModule, new FastifyAdapter());
 
   const configService = app.get(ConfigService);
@@ -16,7 +15,6 @@ async function bootstrap(): Promise<void> {
 
   app.enableCors({ origin: configService.cors.origin, credentials: true });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
-  app.useWebSocketAdapter(new IoAdapter(app));
 
   app.connectMicroservice(
     {

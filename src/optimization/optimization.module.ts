@@ -7,6 +7,7 @@ import { ConfigModule, ConfigService } from '../config';
 
 import { ROUTING_KEYS } from './constants';
 import {
+  AggregationStartedHandler,
   GetResultHandler,
   GetStatusHandler,
   OptimizationCompletedHandler,
@@ -24,8 +25,8 @@ import {
   PromptResultRepository,
   PromptResultSchema,
 } from './infrastructure';
-import { OptimizationService } from './services';
-import { OptimizationController, OptimizationRmqController, OptimizationWsGateway } from './ui';
+import { EventBus, OptimizationSseService, OptimizationService } from './services';
+import { OptimizationController, OptimizationRmqController } from './ui';
 
 @Module({
   imports: [
@@ -63,6 +64,12 @@ import { OptimizationController, OptimizationRmqController, OptimizationWsGatewa
             url: config.rmq.aggregator.url,
             exchange: config.rmq.aggregator.exchange,
             queue: config.rmq.aggregator.queue,
+            routingKey: ROUTING_KEYS.AGGREGATION_STARTED,
+          },
+          {
+            url: config.rmq.aggregator.url,
+            exchange: config.rmq.aggregator.exchange,
+            queue: config.rmq.aggregator.queue,
             routingKey: ROUTING_KEYS.OPTIMIZATION_COMPLETED,
           },
         ],
@@ -75,13 +82,17 @@ import { OptimizationController, OptimizationRmqController, OptimizationWsGatewa
     PromptResultRepository,
     OptimizationEventPublisher,
     OptimizationService,
+    {
+      provide: EventBus,
+      useClass: OptimizationSseService,
+    },
     StartOptimizationHandler,
     GetStatusHandler,
     GetResultHandler,
     PromptGeneratedHandler,
     PromptEvaluatedHandler,
+    AggregationStartedHandler,
     OptimizationCompletedHandler,
-    OptimizationWsGateway,
   ],
 })
 export class OptimizationModule {}

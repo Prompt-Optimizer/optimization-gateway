@@ -9,10 +9,14 @@ import {
   ParseIntPipe,
   Post,
   Query,
+  Sse,
   Headers,
+  type MessageEvent,
 } from '@nestjs/common';
+import { Observable, map } from 'rxjs';
 
 import { GetResultHandler, GetStatusHandler, StartOptimizationHandler } from '../handlers';
+import { EventBus } from '../services/sse';
 
 import { StartOptimizationDto } from './dto';
 import type { OptimizationResultResponse, OptimizationStatusResponse } from './dto';
@@ -23,6 +27,7 @@ export class OptimizationController {
     private readonly startOptimization: StartOptimizationHandler,
     private readonly getStatus: GetStatusHandler,
     private readonly getResult: GetResultHandler,
+    private readonly eventBus: EventBus,
   ) {}
 
   @Post('start')
@@ -41,6 +46,11 @@ export class OptimizationController {
       totalEvaluations: optimization.totalEvaluations,
       processedCount,
     };
+  }
+
+  @Sse(':runId/events')
+  events(@Param('runId') runId: string): Observable<MessageEvent> {
+    return this.eventBus.addClient(runId).pipe(map((event): MessageEvent => ({ type: event.type, data: event.data })));
   }
 
   @Get(':runId/result')

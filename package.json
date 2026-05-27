@@ -27,8 +27,6 @@
     "@nestjs/mongoose": "^11.0.4",
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/platform-fastify": "^11.1.19",
-    "@nestjs/platform-socket.io": "^11.1.19",
-    "@nestjs/websockets": "^11.1.19",
     "@prompt-optimizer/common-lib": "^0.0.2",
     "amqp-connection-manager": "^5.0.0",
     "amqplib": "^1.0.3",
