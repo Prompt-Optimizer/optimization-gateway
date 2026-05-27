@@ -43,7 +43,7 @@ export class OptimizationRmqController {
   }
 
   @EventPattern(ROUTING_KEYS.OPTIMIZATION_COMPLETED)
-  handleOptimizationCompleted(@Payload() event: OptimizationCompletedEventDto): void {
-    this.optimizationCompletedHandler.execute(event);
+  async handleOptimizationCompleted(@Payload() event: OptimizationCompletedEventDto): Promise<void> {
+    await this.optimizationCompletedHandler.execute(event);
   }
 }

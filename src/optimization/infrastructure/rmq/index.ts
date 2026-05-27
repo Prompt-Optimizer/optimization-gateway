@@ -1,2 +1,3 @@
 export { OptimizationEventPublisher } from './optimization-event.publisher';
-export { OPTIMIZATION_GATEWAY_PUBLISHER } from './constants/rmq.tokens';
+export { NotificationEventPublisher } from './notification.publisher';
+export { OPTIMIZATION_GATEWAY_PUBLISHER, NOTIFICATION_PUBLISHER } from './constants/rmq.tokens';

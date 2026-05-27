@@ -15,6 +15,14 @@ export const envSchema = z.object({
   DEFAULT_TOTAL_PROMPTS: z.coerce.number().int().min(1),
   DEFAULT_TESTS_PER_PROMPT: z.coerce.number().int().min(1),
 
+  // auth service
+  AUTH_SERVICE_URL: z.url(),
+
+  // shared RMQ (notification)
+  RMQ_SHARED_URL: z.url(),
+  RMQ_NOTIFICATION_EXCHANGE_NAME: z.string(),
+  RMQ_NOTIFICATION_EXCHANGE_TYPE: exchangeType.default('topic'),
+
   // optimization gateway
   RMQ_OPTIMIZATION_URL: z.url(),
   RMQ_OPTIMIZATION_EXCHANGE_NAME: z.string(),
