@@ -13,12 +13,12 @@ export class PromptResultRepository {
   ) {}
 
   countByRunId(runId: string): Promise<number> {
-    return this.model.countDocuments({ runId }).exec();
+    return this.model.countDocuments({ run_id: runId }).exec();
   }
 
   findByRunIdPaginated(runId: string, page: number, limit: number): Promise<PromptResultEntity[]> {
     return this.model
-      .find({ runId })
+      .find({ run_id: runId })
       .sort({ score: -1 })
       .skip((page - 1) * limit)
       .limit(limit)
