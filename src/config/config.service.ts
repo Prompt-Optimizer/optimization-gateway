@@ -68,6 +68,22 @@ export class ConfigService {
     };
   }
 
+  get authService() {
+    return {
+      url: this.env.AUTH_SERVICE_URL,
+    };
+  }
+
+  get notification() {
+    return {
+      url: this.env.RMQ_SHARED_URL,
+      exchange: {
+        name: this.env.RMQ_NOTIFICATION_EXCHANGE_NAME,
+        type: this.env.RMQ_NOTIFICATION_EXCHANGE_TYPE,
+      },
+    };
+  }
+
   get cors() {
     return {
       origin: this.env.CORS_ORIGIN,

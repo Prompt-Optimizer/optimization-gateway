@@ -4,6 +4,7 @@ import { RmqModule } from '@prompt-optimizer/common-lib/rmq';
 import { RmqTopologyModule } from '@prompt-optimizer/common-lib/rmq-topology';
 
 import { ConfigModule, ConfigService } from '../config';
+import { UserModule } from '../user/user.module';
 
 import { ROUTING_KEYS } from './constants';
 import {
@@ -16,7 +17,9 @@ import {
   StartOptimizationHandler,
 } from './handlers';
 import {
+  NOTIFICATION_PUBLISHER,
   OPTIMIZATION_GATEWAY_PUBLISHER,
+  NotificationEventPublisher,
   Optimization,
   OptimizationEventPublisher,
   OptimizationRepository,
@@ -31,6 +34,7 @@ import { OptimizationController, OptimizationRmqController } from './ui';
 @Module({
   imports: [
     ConfigModule,
+    UserModule,
     MongooseModule.forFeature([
       { name: Optimization.name, schema: OptimizationSchema },
       { name: PromptResult.name, schema: PromptResultSchema },
@@ -41,6 +45,14 @@ import { OptimizationController, OptimizationRmqController } from './ui';
       useFactory: (config: ConfigService) => ({
         url: config.rmq.optimizationGateway.url,
         exchange: config.rmq.optimizationGateway.exchange,
+      }),
+    }),
+    RmqModule.registerAsync({
+      token: NOTIFICATION_PUBLISHER,
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        url: config.notification.url,
+        exchange: config.notification.exchange,
       }),
     }),
     RmqTopologyModule.forRootAsync({
@@ -81,6 +93,7 @@ import { OptimizationController, OptimizationRmqController } from './ui';
     OptimizationRepository,
     PromptResultRepository,
     OptimizationEventPublisher,
+    NotificationEventPublisher,
     OptimizationService,
     {
       provide: EventBus,
