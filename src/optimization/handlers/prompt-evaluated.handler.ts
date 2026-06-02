@@ -10,7 +10,12 @@ export class PromptEvaluatedHandler {
   execute(event: PromptEvaluatedEvent): void {
     this.eventBus.emit(event.runId, {
       type: SSE_EVENT_TYPE.PROMPT_EVALUATED,
-      data: { runId: event.runId, promptId: event.promptId },
+      data: {
+        runId: event.runId,
+        promptId: event.promptId,
+        quality: event.quality,
+        metadata: event.metadata,
+      },
     });
   }
 }
