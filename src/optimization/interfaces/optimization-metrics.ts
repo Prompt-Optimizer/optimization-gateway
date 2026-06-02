@@ -5,6 +5,6 @@ export interface OptimizationMetrics {
 }
 
 export interface RankingEntry {
-  promptId: string;
+  testId: string;
   score: number;
 }

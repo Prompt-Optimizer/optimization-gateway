@@ -12,6 +12,7 @@ export class PromptEvaluatedHandler {
       type: SSE_EVENT_TYPE.PROMPT_EVALUATED,
       data: {
         runId: event.runId,
+        testId: event.testId,
         promptId: event.promptId,
         quality: event.quality,
         metadata: event.metadata,

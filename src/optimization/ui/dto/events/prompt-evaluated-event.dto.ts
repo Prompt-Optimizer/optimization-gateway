@@ -7,6 +7,9 @@ import { EventMetadataDto } from './event-metadata.dto';
 
 export class PromptEvaluatedEventDto extends BaseEventDto implements PromptEvaluatedEvent {
   @IsUUID()
+  testId: string;
+
+  @IsUUID()
   promptId: string;
 
   @IsNumber()

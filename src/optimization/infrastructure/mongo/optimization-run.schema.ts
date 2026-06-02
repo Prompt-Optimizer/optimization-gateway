@@ -41,7 +41,7 @@ export class RunMetrics {
 @Schema({ _id: false })
 export class RankingEntry {
   @Prop({ required: true })
-  promptId: string;
+  testId: string;
 
   @Prop({ required: true })
   score: number;
