@@ -12,6 +12,7 @@ export class PromptGeneratedHandler {
       type: SSE_EVENT_TYPE.PROMPT_GENERATED,
       data: {
         runId: event.runId,
+        testId: event.testId,
         promptId: event.promptId,
         generatedPrompt: event.generatedPrompt,
         model: event.model,

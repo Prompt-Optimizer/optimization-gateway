@@ -20,6 +20,7 @@ export interface McdmScoresData {
 }
 
 export interface PromptResultEntity {
+  testId: string;
   promptId: string;
   runId: string;
   userId: string;
