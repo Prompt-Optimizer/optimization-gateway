@@ -12,7 +12,7 @@ export interface OptimizationEntity {
   totalEvaluations: number;
   optimizationCriteria: OptimizationCriterion[];
   evaluation: EvaluationConfig;
-  bestPromptId?: string;
+  bestTestId?: string;
   metrics?: OptimizationMetrics;
   rankings?: RankingEntry[];
   error?: string;

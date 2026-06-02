@@ -80,7 +80,7 @@ export class Optimization {
   evaluation: EvaluationConfigSchema;
 
   @Prop()
-  bestPromptId?: string;
+  bestTestId?: string;
 
   @Prop({ type: RunMetrics })
   metrics?: RunMetrics;

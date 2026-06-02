@@ -5,7 +5,7 @@ import type { OptimizationMetrics, Pagination, PromptResultEntity } from '../../
 export interface OptimizationResultResponse {
   runId: string;
   status: OptimizationStatus;
-  bestPromptId?: string;
+  bestTestId?: string;
   metrics?: OptimizationMetrics;
   prompts: PromptResultEntity[];
   pagination: Pagination;

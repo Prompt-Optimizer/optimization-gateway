@@ -76,7 +76,7 @@ export class OptimizationController {
     return {
       runId: optimization.runId,
       status: optimization.status,
-      bestPromptId: optimization.bestPromptId,
+      bestTestId: optimization.bestTestId,
       metrics: optimization.metrics,
       prompts,
       pagination,
