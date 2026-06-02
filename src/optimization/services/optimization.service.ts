@@ -31,4 +31,17 @@ export class OptimizationService {
   getPromptResultsPaginated(runId: string, page: number, limit: number): Promise<PromptResultEntity[]> {
     return this.promptResultRepository.findByRunIdPaginated(runId, page, limit);
   }
+
+  async getRunsByUser(
+    userId: string,
+    page: number,
+    limit: number,
+  ): Promise<{ runs: OptimizationEntity[]; total: number }> {
+    const [runs, total] = await Promise.all([
+      this.optimizationRepository.findByUserIdPaginated(userId, page, limit),
+      this.optimizationRepository.countByUserId(userId),
+    ]);
+
+    return { runs, total };
+  }
 }

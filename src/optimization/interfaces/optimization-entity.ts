@@ -16,4 +16,5 @@ export interface OptimizationEntity {
   metrics?: OptimizationMetrics;
   rankings?: RankingEntry[];
   error?: string;
+  createdAt?: string;
 }

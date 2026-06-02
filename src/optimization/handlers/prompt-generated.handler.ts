@@ -10,7 +10,14 @@ export class PromptGeneratedHandler {
   execute(event: PromptGeneratedEvent): void {
     this.eventBus.emit(event.runId, {
       type: SSE_EVENT_TYPE.PROMPT_GENERATED,
-      data: { runId: event.runId, promptId: event.promptId, model: event.model },
+      data: {
+        runId: event.runId,
+        promptId: event.promptId,
+        generatedPrompt: event.generatedPrompt,
+        model: event.model,
+        evaluationModel: event.evaluationModel,
+        metadata: event.metadata,
+      },
     });
   }
 }

@@ -15,11 +15,11 @@ import {
 } from '@nestjs/common';
 import { Observable, map } from 'rxjs';
 
-import { GetResultHandler, GetStatusHandler, StartOptimizationHandler } from '../handlers';
+import { GetResultHandler, GetStatusHandler, ListRunsHandler, StartOptimizationHandler } from '../handlers';
 import { EventBus } from '../services/sse';
 
 import { StartOptimizationDto } from './dto';
-import type { OptimizationResultResponse, OptimizationStatusResponse } from './dto';
+import type { ListRunsResponse, OptimizationResultResponse, OptimizationStatusResponse } from './dto';
 
 @Controller('optimization')
 export class OptimizationController {
@@ -27,6 +27,7 @@ export class OptimizationController {
     private readonly startOptimization: StartOptimizationHandler,
     private readonly getStatus: GetStatusHandler,
     private readonly getResult: GetResultHandler,
+    private readonly listRuns: ListRunsHandler,
     private readonly eventBus: EventBus,
   ) {}
 
@@ -34,6 +35,15 @@ export class OptimizationController {
   @HttpCode(HttpStatus.CREATED)
   start(@Body() dto: StartOptimizationDto, @Headers('x-user-id') userId: string): Promise<{ runId: string }> {
     return this.startOptimization.execute({ ...dto, userId });
+  }
+
+  @Get('runs')
+  runs(
+    @Headers('x-user-id') userId: string,
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(20), ParseIntPipe) limit: number,
+  ): Promise<ListRunsResponse> {
+    return this.listRuns.execute({ userId, page, limit });
   }
 
   @Get(':runId/status')
@@ -50,7 +60,9 @@ export class OptimizationController {
 
   @Sse(':runId/events')
   events(@Param('runId') runId: string): Observable<MessageEvent> {
-    return this.eventBus.addClient(runId).pipe(map((event): MessageEvent => ({ type: event.type, data: event.data })));
+    return this.eventBus
+      .addClient(runId)
+      .pipe(map((event): MessageEvent => ({ data: { type: event.type, data: event.data } })));
   }
 
   @Get(':runId/result')
